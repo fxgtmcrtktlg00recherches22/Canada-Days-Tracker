@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Days in Canada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#681414">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Days in Canada">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+:root{--bg:#D7CCB6;--sf:#E4DBC9;--ink:#2A2220;--mu:#6E5A52;--ln:#BFB299;--pr:#681414;--tm:#C08A7C;--ab:#8C8576;--no:#CFC3AA;--bt:#681414;--bx:#D7CCB6;--rd:#681414;--hd:#681414;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E0C0C;--sf:#2A1414;--ink:#D7CCB6;--mu:#A89C88;--ln:#4A2828;--pr:#B8433A;--tm:#7A4A44;--ab:#6F6A5E;--no:#3A2020;--bt:#D7CCB6;--bx:#681414;--rd:#D9695B;--hd:#681414}}
+:root[data-theme="dark"]{--bg:#1E0C0C;--sf:#2A1414;--ink:#D7CCB6;--mu:#A89C88;--ln:#4A2828;--pr:#B8433A;--tm:#7A4A44;--ab:#6F6A5E;--no:#3A2020;--bt:#D7CCB6;--bx:#681414;--rd:#D9695B;--hd:#681414}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:linear-gradient(var(--hd) 0 env(safe-area-inset-top,0px),var(--bg) 0)}
+body{margin:0 auto;max-width:640px;padding:18px 18px 96px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,.mast{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0}
+h1{font-size:1.9rem;line-height:1.1;margin-bottom:6px}
+
+.lead{font-size:1.15rem;margin:0}
+.date{font-size:3.4rem;line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:2px 0 6px}
+.sub{margin:0;color:var(--mu)}
+.mu,small{color:var(--mu)}
+section{display:none}section.on{display:block}
+.band{background:var(--sf);border-radius:20px;padding:16px;margin-top:26px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+label{font-size:.9rem;color:var(--mu)}
+input,select,textarea{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;font:inherit;font-size:16px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
+.row input{width:auto}
+textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:13px}
+#rb{display:block;width:100%;height:44px;border-radius:8px;background:var(--no)}
+.ends{display:flex;justify-content:space-between;margin-top:4px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 16px;font-size:.85rem;color:var(--mu)}
+.lg i,.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.pr{background:var(--pr)}.tm{background:var(--tm)}.ab{background:var(--ab)}
+.mt{height:8px;background:var(--no);border-radius:99px;overflow:hidden}.mt i{display:block;height:100%;background:var(--pr);border-radius:99px}
+.cnt{margin:8px 0 14px}.cnt b{font-size:1.25rem}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--ln)}dt{color:var(--mu)}dd{margin:0;font-weight:600;text-align:right}
+.go,.ghost{min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--bt);color:var(--bx);font:600 1rem system-ui,sans-serif}
+.go.w{width:100%;margin:6px 0 14px}.ghost{background:none;color:var(--ink);border:1px solid var(--ln)}
+ul{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--ln)}
+li b{display:block}.n{font:700 1.5rem "Bricolage Grotesque",system-ui;line-height:1}.r{text-align:right}.r small{display:block}
+.x{min-height:40px;padding:0 12px;border:1px solid var(--ln);background:none;color:var(--mu);border-radius:99px;font-size:.85rem}.x.arm{color:var(--rd);border-color:var(--rd)}
+.er{color:var(--rd);min-height:1.3em;margin:6px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:var(--ink)}.chk input{width:22px;min-height:22px;margin-top:2px}
+.empty{padding:28px 0}.empty p{color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;margin-top:-1px;color:var(--mu);font:600 .85rem system-ui,sans-serif}
+nav button.on{color:var(--rd);border-top-color:var(--pr)}
+#bd{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:8}
+#sh{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;box-sizing:border-box;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:9}
+body.sheet #bd{opacity:1;pointer-events:auto}body.sheet #sh{transform:none;visibility:visible}
+#sh label{display:block;margin:12px 0 4px}#sh .acts{display:flex;gap:10px;margin-top:16px}#sh .go{flex:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mast{display:flex;align-items:center;gap:10px;margin:-18px -18px 22px;padding:14px 18px;background:var(--hd);color:#D7CCB6;font-size:1.15rem;font-weight:700}
+.mast svg{width:26px;height:26px;fill:#D7CCB6;flex:none}.mast small{margin-left:auto;color:#D7CCB6;opacity:.85;font:500 .8rem system-ui,sans-serif}
+.hero{position:relative;z-index:0;padding-bottom:4px}
+.hero::after{content:"";position:absolute;right:-6px;top:-6px;width:160px;height:160px;z-index:-1;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23681414' d='M50 2 58 20 68 14 65 38 80 32 77 44 98 48 82 62 86 72 56 66 56 92 44 92 44 66 14 72 18 62 2 48 23 44 20 32 35 38 32 14 42 20Z'/%3E%3C/svg%3E") no-repeat center/contain}
+.left{margin:8px 0 2px;color:var(--rd);font-size:1.2rem;font-weight:600}.left b{font:700 2.2rem "Bricolage Grotesque",system-ui;margin-right:4px}
+.rd{color:var(--rd);font-weight:600}
+.mw{position:relative;padding:8px 0 4px}.mk{position:absolute;top:12px;width:24px;height:24px;margin-top:-12px;border-radius:50%;box-sizing:border-box;background:#D7CCB6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23681414' d='M50 2 58 20 68 14 65 38 80 32 77 44 98 48 82 62 86 72 56 66 56 92 44 92 44 66 14 72 18 62 2 48 23 44 20 32 35 38 32 14 42 20Z'/%3E%3C/svg%3E") no-repeat center/62%;border:2px solid var(--pr)}
+.mt.t i{background:var(--tm)}
+</style></head><body>
+
+<header class="mast"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 58 20 68 14 65 38 80 32 77 44 98 48 82 62 86 72 56 66 56 92 44 92 44 66 14 72 18 62 2 48 23 44 20 32 35 38 32 14 42 20Z"/></svg>Days in Canada<small>Citizenship tracker</small></header>
+<section id="v" class="on"></section>
+
+<section id="t"><h1>Trips</h1><p class="mu">Every trip outside Canada reduces your count.</p>
+<button class="go w" id="nt">Log a trip</button><ul id="tl"></ul></section>
+
+<section id="s"><h1>Temporary status</h1><p class="mu">Days in Canada before you became a PR count as half days, up to 365 days of credit.</p>
+<div id="tsum"></div><button class="go w" id="ns">Add status period</button><ul id="sl"></ul></section>
+
+<section id="g"><h1>Settings</h1>
+<label for="pr">PR landing date (blank if you’re not a PR yet)</label><input type="date" id="pr">
+<label class="chk"><input type="checkbox" id="cnt"><span>Count departure and return days as days in Canada. Check this against IRCC’s calculator.</span></label>
+<h3 style="margin-top:28px">Backup</h3><p class="mu">Your data lives only in this browser. Copy a backup now and then, and paste it here to restore.</p>
+<textarea id="bk" aria-label="Backup text"></textarea>
+<div style="display:flex;gap:10px;margin-top:10px"><button class="go" id="exp">Copy backup</button><button class="ghost" id="imp">Import</button></div><div class="er" id="bmsg"></div>
+<p class="mu"><small>This is a planning aid, not legal advice. Confirm your total with IRCC’s physical presence calculator before you apply, and aim for a buffer above 1,095 days.</small></p></section>
+
+<nav><button data-t="v" class="on">Summary</button><button data-t="t">Trips</button><button data-t="s">Status</button><button data-t="g">Settings</button></nav>
+<div id="bd"></div><div id="sh" role="dialog" aria-modal="true"></div>
+
+<script>
+const $=i=>document.getElementById(i),D=864e5;
+const td=s=>Math.floor(Date.parse(s+"T00:00:00Z")/D),fd=n=>new Date(n*D).toISOString().slice(0,10);
+const fm=s=>new Date(td(s)*D).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const now=new Date(),TODAY=fd(Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/D));
+const BASE={pr:"",cnt:true,trips:[],temps:[]};
+const SEED={"pr":"","cnt":true,"trips":[],"temps":[]};
+const fresh=()=>JSON.parse(JSON.stringify(SEED));
+let S=fresh(),APP=TODAY;
+try{const r=localStorage.getItem("prdays");if(r)S=Object.assign({},BASE,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("prdays",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=n=>n%1?n.toFixed(1):String(n),uid=()=>Math.random().toString(36).slice(2,9);
+const TY={visitor:"Visitor",student:"Student",worker:"Worker",trp:"Temporary resident permit",protected_person:"Protected person",other:"Other"};
+
+function calc(a,today,wantSt){
+ const[y,m,d]=a.split("-").map(Number),ws=Math.floor(Date.UTC(y-5,m-1,d)/D),we=td(a)-1,tn=td(today),ab=new Set,k=S.cnt?1:0;
+ for(const t of S.trips){const e=t.ret?td(t.ret)-k:tn;for(let x=td(t.dep)+k;x<=e;x++)ab.add(x)}
+ const pr=S.pr?td(S.pr):1/0,ps=S.temps.map(p=>[td(p.s),td(p.e)]),st=wantSt?new Uint8Array(we-ws+1):null;
+ let full=0,tmp=0,abr=0;
+ for(let x=ws;x<=we;x++){let s=0;
+  if(ab.has(x)){abr++;s=3}else if(x>=pr){full++;s=1}else if(ps.some(p=>x>=p[0]&&x<=p[1])){tmp++;s=2}
+  if(st)st[x-ws]=s}
+ const cred=Math.min(tmp/2,365);
+ return{full,tmp,cred,tot:full+cred,abr,ws:fd(ws),we:fd(we),st}}
+
+function ribbon(st){
+ const c=$("rb");if(!c||!c.clientWidth)return;
+ const W=Math.round(c.clientWidth*(devicePixelRatio||1)),H=c.height=Math.round(44*(devicePixelRatio||1)),g=c.getContext("2d"),cs=getComputedStyle(document.documentElement);
+ const col=[cs.getPropertyValue("--no"),cs.getPropertyValue("--pr"),cs.getPropertyValue("--tm"),cs.getPropertyValue("--ab")],n=st.length;c.width=W;
+ for(let i=0;i<W;i++){const a=Math.floor(i*n/W),b=Math.max(a,Math.floor((i+1)*n/W)-1);let s=0;for(let j=a;j<=b;j++)if(st[j]>s)s=st[j];g.fillStyle=col[s].trim();g.fillRect(i,0,1,H)}}
+
+function render(){
+ $("pr").value=S.pr||"";$("cnt").checked=S.cnt;
+ const empty=!S.pr&&!S.temps.length,r=calc(APP,TODAY,1),st=td(TODAY);
+ let e0=null,e30=null;
+ if(!empty)for(let x=st;x<=st+2555&&e30===null;x++){const t=calc(fd(x),TODAY).tot;if(e0===null&&t>=1095)e0=x;if(t>=1125)e30=x}
+ if(empty){$("v").innerHTML=`<div class="empty"><h1>When did you become a permanent resident?</h1><p>Enter your landing date and the app will count from there. Still a temporary resident? Add your status periods instead.</p>
+ <label for="pr0">PR landing date</label><input type="date" id="pr0"><button class="go w" id="sp0" style="margin-top:14px">Save date</button><button class="ghost" id="gs">Add temporary status</button></div>`}
+ else{
+  const hd=e0===null?`<p class="lead">No eligible date within seven years of your logged history.</p>`
+   :e0===st?`<p class="lead">You meet the requirement</p><h2 class="date">today</h2>`
+   :`<p class="lead">You can apply from</p><h2 class="date">${fm(fd(e0))}</h2><p class="left"><b>${e0-st}</b> days left to spend in Canada</p>`;
+  $("v").innerHTML=`<div class="hero">${hd}${e30!==null&&e0!==st?`<p class="sub">With a 30-day buffer: ${fm(fd(e30))}</p>`:""}</div>
+  <div class="band"><div class="row"><label for="app">If you apply on</label><input type="date" id="app" value="${APP}"></div>
+  <canvas id="rb" aria-label="Your last five years: in Canada, temporary, abroad"></canvas><div class="ends"><small>${fm(r.ws)}</small><small>${fm(r.we)}</small></div>
+  <div class="lg"><span><i class="pr"></i>In Canada as PR</span><span><i class="tm"></i>Temporary</span><span><i class="ab"></i>Abroad</span></div>
+  <div class="mw"><div class="mt"><i style="width:${Math.min(100,r.tot/10.95)}%"></i></div><span class="mk" style="left:${Math.min(100,r.tot/10.95)}%;transform:translateX(-${Math.min(100,r.tot/10.95)}%)"></span></div><p class="cnt"><b>${f(r.tot)}</b> of 1,095 days counted${r.tot<1095?`, <span class="rd">${f(1095-r.tot)} to go</span>`:""}</p>
+  <dl><div><dt>Days in Canada as PR</dt><dd>${r.full}</dd></div><div><dt>Temporary days, at half credit</dt><dd>${r.tmp} → ${f(r.cred)}</dd></div><div><dt>Days abroad in this window</dt><dd>${r.abr}</dd></div></dl></div>
+  <p class="mu" style="margin-top:14px"><small>The projection assumes no trips beyond those you’ve logged.</small></p>`;
+  ribbon(r.st)}
+ $("tl").innerHTML=[...S.trips].sort((a,b)=>td(b.dep)-td(a.dep)).map(t=>`<li><div><b>${fm(t.dep)} to ${t.ret?fm(t.ret):"still abroad"}</b><small>${esc(t.note)||"No note"}</small></div><div class="r"><span class="n">${t.ret?td(t.ret)-td(t.dep):"…"}</span><small>days</small></div><button class="x" data-k="trips" data-i="${t.id}">Remove</button></li>`).join("")||'<li><span class="mu">No trips yet. Log one and your count updates right away.</span></li>';
+ $("sl").innerHTML=[...S.temps].sort((a,b)=>td(b.s)-td(a.s)).map(p=>`<li><div><b><i class="dot tm"></i>${TY[p.ty]}</b><small>${fm(p.s)} to ${fm(p.e)}${p.n?", "+esc(p.n):""}</small></div><div class="r"><span class="n">${td(p.e)-td(p.s)+1}</span><small>days</small></div><button class="x" data-k="temps" data-i="${p.id}">Remove</button></li>`).join("")||'<li><span class="mu">No status periods yet.</span></li>';
+ $("tsum").innerHTML=`<div class="mt t"><i style="width:${r.cred/3.65}%"></i></div><p class="cnt"><b>${f(r.cred)}</b> of 365 credit days used</p>`;
+}
+
+function go(t){document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("on"));document.querySelector(`nav [data-t=${t}]`).classList.add("on");$(t).classList.add("on");render();scrollTo(0,0)}
+const shut=()=>document.body.classList.remove("sheet");
+function sheet(k){
+ const T=k==="t";
+ $("sh").innerHTML=T?`<h3>Log a trip</h3><label for="a1">Departure date</label><input type="date" id="a1"><label for="a2">Return date (leave blank if you’re still abroad)</label><input type="date" id="a2"><label for="a3">Note (optional)</label><input id="a3" maxlength="80">`
+ :`<h3>Add status period</h3><label for="a0">Status</label><select id="a0">${Object.entries(TY).map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select><label for="a1">Start date</label><input type="date" id="a1"><label for="a2">End date</label><input type="date" id="a2"><label for="a3">Note (optional)</label><input id="a3" maxlength="80">`;
+ $("sh").insertAdjacentHTML("beforeend",`<div class="er" id="er"></div><div class="acts"><button class="ghost" id="cx">Cancel</button><button class="go" id="sv">${T?"Save trip":"Save period"}</button></div>`);
+ $("cx").onclick=shut;$("sv").onclick=T?saveT:saveS;document.body.classList.add("sheet");setTimeout(()=>$("a1").focus(),260)}
+function saveT(){const dep=$("a1").value,ret=$("a2").value||null,er=$("er");
+ if(!dep)return er.textContent="Enter a departure date.";
+ if(ret&&td(ret)<td(dep))return er.textContent="The return date is before the departure date.";
+ const a0=td(dep),a1=ret?td(ret):1/0;
+ if(S.trips.some(t=>a0<(t.ret?td(t.ret):1/0)&&td(t.dep)<a1))return er.textContent="This trip overlaps one you’ve already logged.";
+ S.trips.push({id:uid(),dep,ret,note:$("a3").value.trim()});save();shut();render()}
+function saveS(){const s=$("a1").value,e=$("a2").value,er=$("er");
+ if(!s||!e)return er.textContent="Enter both dates.";
+ if(td(e)<td(s))return er.textContent="The end date is before the start date.";
+ S.temps.push({id:uid(),ty:$("a0").value,s,e,n:$("a3").value.trim()});save();shut();render()}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-k]");
+ if(b){if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap to confirm";setTimeout(()=>{b.classList.remove("arm");b.textContent="Remove"},3000)}
+  else{S[b.dataset.k]=S[b.dataset.k].filter(x=>x.id!==b.dataset.i);save();render()}}
+ if(e.target.id==="sp0"&&$("pr0").value){S.pr=$("pr0").value;save();render()}
+ if(e.target.id==="gs")go("s")});
+document.addEventListener("change",e=>{if(e.target.id==="app"){APP=e.target.value||TODAY;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("bd").onclick=shut;$("nt").onclick=()=>sheet("t");$("ns").onclick=()=>sheet("s");
+$("pr").onchange=()=>{S.pr=$("pr").value;save();render()};
+$("cnt").onchange=()=>{S.cnt=$("cnt").checked;save();render()};
+$("exp").onclick=async()=>{const t=JSON.stringify(S);$("bk").value=t;$("bk").select();try{await navigator.clipboard.writeText(t);$("bmsg").textContent="Backup copied."}catch(e){$("bmsg").textContent="Select the text above and copy it."}};
+$("imp").onclick=()=>{try{const o=JSON.parse($("bk").value);if(!Array.isArray(o.trips)||!Array.isArray(o.temps))throw 0;S=Object.assign({},BASE,o);save();render();$("bmsg").textContent="Backup imported."}catch(e){$("bmsg").textContent="That text isn’t a valid backup."}};
+addEventListener("resize",()=>{if($("v").classList.contains("on"))render()});
+render();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
