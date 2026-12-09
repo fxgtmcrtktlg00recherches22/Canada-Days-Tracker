@@ -2,7 +2,7 @@ Days in Canada: installable offline web app
 
 Files (keep them together in one folder):
   index.html, manifest.json, sw.js, icon-192.png, icon-512.png,
-  icon-maskable-512.png, apple-touch-icon.png
+  icon-maskable-512.png, apple-touch-icon.png, xlsx.full.min.js
 
 Publish on GitHub Pages
 1. Create a free GitHub account and a new repository (private repos need a paid plan for Pages, so use a public one with an unguessable name, or use Netlify Drop below).

@@ -64,13 +64,14 @@ body.sheet #bd{opacity:1;pointer-events:auto}body.sheet #sh{transform:none;visib
 .rd{color:var(--rd);font-weight:600}
 .mw{position:relative;padding:8px 0 4px}.mk{position:absolute;top:12px;width:24px;height:24px;margin-top:-12px;border-radius:50%;box-sizing:border-box;background:#D7CCB6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23681414' d='M50 2 58 20 68 14 65 38 80 32 77 44 98 48 82 62 86 72 56 66 56 92 44 92 44 66 14 72 18 62 2 48 23 44 20 32 35 38 32 14 42 20Z'/%3E%3C/svg%3E") no-repeat center/62%;border:2px solid var(--pr)}
 .mt.t i{background:var(--tm)}
+.go:disabled{opacity:.4}#xr p{margin:8px 0}#xr .er{margin:10px 0}
 </style></head><body>
 
 <header class="mast"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 58 20 68 14 65 38 80 32 77 44 98 48 82 62 86 72 56 66 56 92 44 92 44 66 14 72 18 62 2 48 23 44 20 32 35 38 32 14 42 20Z"/></svg>Days in Canada<small>Citizenship tracker</small></header>
 <section id="v" class="on"></section>
 
 <section id="t"><h1>Trips</h1><p class="mu">Every trip outside Canada reduces your count.</p>
-<button class="go w" id="nt">Log a trip</button><ul id="tl"></ul></section>
+<button class="go w" id="nt" style="margin-bottom:8px">Log a trip</button><button class="ghost" id="ni" style="width:100%;margin-bottom:14px">Import from Excel</button><ul id="tl"></ul></section>
 
 <section id="s"><h1>Temporary status</h1><p class="mu">Days in Canada before you became a PR count as half days, up to 365 days of credit.</p>
 <div id="tsum"></div><button class="go w" id="ns">Add status period</button><ul id="sl"></ul></section>
@@ -161,6 +162,73 @@ function saveS(){const s=$("a1").value,e=$("a2").value,er=$("er");
  if(td(e)<td(s))return er.textContent="The end date is before the start date.";
  S.temps.push({id:uid(),ty:$("a0").value,s,e,n:$("a3").value.trim()});save();shut();render()}
 
+//IMP-START
+const XSRC="xlsx.full.min.js";
+function xd(v){
+ if(v instanceof Date)return fd(Math.round((v.getTime()-v.getTimezoneOffset()*6e4)/D));
+ if(typeof v==="number"&&v>20000&&v<80000)return fd(Math.floor(v)-25569);
+ if(typeof v==="string"){const m=v.trim().match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0")}
+ return null}
+function parseRows(rows){
+ const hi=rows.findIndex(r=>r&&r.filter(c=>typeof c==="string"&&c.trim()).length>=2);
+ if(hi<0)return{err:"I couldn’t find a header row."};
+ const H=rows[hi].map(c=>String(c==null?"":c).toLowerCase().trim()),ix=re=>H.findIndex(h=>re.test(h));
+ const dep=ix(/depart|leav|left|exit/),ret=ix(/return|re-?entr|back|arriv/),st=ix(/start|from|begin|enter/),en=ix(/\bend\b|until|^to\b/),
+  co=ix(/countr|location|place|nation/),pu=ix(/purpose|status|reason/),no=ix(/note|dest|comment/),body=rows.slice(hi+1);
+ let trips=[],skipped=0,pr=null,temps=[];
+ if((dep>=0&&ret>=0)||(st>=0&&en>=0&&co<0)){
+  const a=dep>=0&&ret>=0?dep:st,b=dep>=0&&ret>=0?ret:en,n=no>=0?no:co;
+  for(const r of body){const d=xd(r[a]);if(!d){if(r.some(c=>c!=null&&c!==""))skipped++;continue}
+   trips.push({dep:d,ret:xd(r[b]),note:n>=0&&r[n]!=null?String(r[n]).slice(0,80):""})}
+ }else if(st>=0&&en>=0&&co>=0){
+  const R=[];for(const r of body){const s=xd(r[st]);if(!s)continue;R.push({s,e:xd(r[en]),c:String(r[co]==null?"":r[co]).trim(),p:pu>=0?String(r[pu]==null?"":r[pu]).toLowerCase():""})}
+  R.sort((x,y)=>td(x.s)-td(y.s));
+  const isC=x=>/^(canada|can|ca)$/i.test(x.c),f0=R.findIndex(isC);
+  if(f0<0)return{err:"No rows with Country set to Canada were found."};
+  for(let i=f0;i<R.length;){
+   if(isC(R[i])){i++;continue}
+   let j=i;const cs=[];while(j<R.length&&!isC(R[j])){if(!cs.includes(R[j].c))cs.push(R[j].c);j++}
+   trips.push({dep:R[i-1].e||R[i-1].s,ret:R[j]?R[j].s:(R[j-1].e||null),note:cs.join(", ").slice(0,80)});i=j}
+  if(pu>=0){let last=null;const g=[];
+   for(const x of R.filter(isC)){
+    const t=/stud/.test(x.p)?"student":/work|permit|pgwp/.test(x.p)?"worker":/visit|tour/.test(x.p)?"visitor":/^pr$|perman/.test(x.p)?"pr":null,ty=t||last;
+    if(!ty)continue;last=ty;
+    if(ty==="pr"){if(!pr)pr=x.s;continue}
+    if(pr)continue;
+    const q=g[g.length-1];if(q&&q.ty===ty)q.last=x.e||x.s;else g.push({ty,s:x.s,last:x.e||x.s})}
+   temps=g.map((x,k)=>({ty:x.ty,s:x.s,e:g[k+1]?fd(td(g[k+1].s)-1):(pr?fd(td(pr)-1):x.last)}))}
+ }else return{err:"I couldn’t find the columns. Use Departure and Return, or Start, End and Country."};
+ trips.sort((x,y)=>td(x.dep)-td(y.dep));
+ const ok=[];let end=-1/0;
+ for(const t of trips){if(t.ret&&td(t.ret)<td(t.dep)||td(t.dep)<end){skipped++;continue}ok.push(t);end=t.ret?td(t.ret):1/0}
+ return{trips:ok,skipped,pr,temps}}
+//IMP-END
+let IMP=null;
+const loadX=()=>new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement("script");s.src=XSRC;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function openImport(){
+ IMP=null;
+ $("sh").innerHTML=`<h3>Import from Excel</h3><p class="mu"><small>Use a sheet with Departure and Return columns (and optional Notes), or a location log with Start, End and Country columns. The first sheet is read. Excel (.xlsx, .xls) and .csv files work.</small></p><input type="file" id="xf" accept=".xlsx,.xls,.csv"><div id="xr"></div><div class="acts"><button class="ghost" id="cx">Close</button><button class="go" id="xg" disabled>Import</button></div>`;
+ $("cx").onclick=shut;$("xf").onchange=readX;$("xg").onclick=doImport;document.body.classList.add("sheet")}
+async function readX(){
+ const f=this.files[0],o=$("xr");IMP=null;$("xg").disabled=true;if(!f)return;
+ if(/\.numbers$/i.test(f.name))return o.innerHTML='<div class="er">Numbers files aren’t supported. In Numbers, choose File, Export To, Excel, then upload that file.</div>';
+ o.innerHTML='<p class="mu">Reading…</p>';
+ try{await loadX()}catch(e){return o.innerHTML='<div class="er">The spreadsheet reader couldn’t load. Check your connection and try again.</div>'}
+ let r;try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});r=parseRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null}))}catch(e){return o.innerHTML='<div class="er">I couldn’t read that file.</div>'}
+ if(r.err)return o.innerHTML=`<div class="er">${r.err}</div>`;
+ if(!r.trips.length)return o.innerHTML='<div class="er">No trips were found in that file.</div>';
+ IMP=r;const T=r.trips;
+ o.innerHTML=`<p><b>${T.length}</b> trips found, ${fm(T[0].dep)} to ${fm(T[T.length-1].ret||T[T.length-1].dep)}.</p>${r.pr?`<p>PR date found: <b>${fm(r.pr)}</b></p>`:""}${r.temps.length?`<p>${r.temps.length} temporary status period${r.temps.length>1?"s":""} found.</p>`:""}${r.skipped?`<p class="mu"><small>${r.skipped} rows were skipped (missing dates or overlapping).</small></p>`:""}
+ <label for="xm">How should I import them?</label><select id="xm"><option value="r">Replace my current trips</option><option value="a">Add to my current trips (overlaps are skipped)</option></select>
+ ${r.pr||r.temps.length?'<label class="chk"><input type="checkbox" id="xp" checked><span>Also set my PR date and temporary status from the Purpose column</span></label>':""}`;
+ $("xg").disabled=false}
+function doImport(){
+ if(!IMP)return;const rep=$("xm").value==="r";
+ let add=IMP.trips.map(t=>({id:uid(),dep:t.dep,ret:t.ret,note:t.note}));
+ if(!rep)add=add.filter(t=>{const a0=td(t.dep),a1=t.ret?td(t.ret):1/0;return!S.trips.some(o=>a0<(o.ret?td(o.ret):1/0)&&td(o.dep)<a1)});
+ S.trips=rep?add:[...S.trips,...add];
+ if($("xp")&&$("xp").checked){if(IMP.pr)S.pr=IMP.pr;if(IMP.temps.length)S.temps=IMP.temps.map(p=>({id:uid(),ty:p.ty,s:p.s,e:p.e,n:"Imported"}))}
+ save();shut();render()}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-k]");
  if(b){if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap to confirm";setTimeout(()=>{b.classList.remove("arm");b.textContent="Remove"},3000)}
@@ -170,7 +238,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{if(e.target.id==="app"){APP=e.target.value||TODAY;render()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
-$("bd").onclick=shut;$("nt").onclick=()=>sheet("t");$("ns").onclick=()=>sheet("s");
+$("bd").onclick=shut;$("nt").onclick=()=>sheet("t");$("ni").onclick=openImport;$("ns").onclick=()=>sheet("s");
 $("pr").onchange=()=>{S.pr=$("pr").value;save();render()};
 $("cnt").onchange=()=>{S.cnt=$("cnt").checked;save();render()};
 $("exp").onclick=async()=>{const t=JSON.stringify(S);$("bk").value=t;$("bk").select();try{await navigator.clipboard.writeText(t);$("bmsg").textContent="Backup copied."}catch(e){$("bmsg").textContent="Select the text above and copy it."}};
